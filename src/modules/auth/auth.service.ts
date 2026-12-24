@@ -3,7 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import pool from "../../config/db";
 import { AppError } from "../../middleware/error.middleware";
-
+import env from "../../config/env";
 type UserRole = "attendee" | "organizer";
 
 interface SignupData {
@@ -83,7 +83,7 @@ const loginUser = async (email: string, password: string) => {
   }
 
   
-  const secret = process.env.JWT_SECRET;
+  const secret = env.JWT_SECRET;
 
   if (!secret) {
     throw new Error("JWT_SECRET is not configured");
@@ -96,8 +96,7 @@ const loginUser = async (email: string, password: string) => {
     },
     secret,
     {
-      expiresIn: (process.env.JWT_EXPIRES_IN ||
-        "7d") as jwt.SignOptions["expiresIn"],
+     expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"],
     }
   );
 

@@ -5,7 +5,7 @@ import type {
   NextFunction,
 } from "express";
 import jwt from "jsonwebtoken";
-
+import env from "../config/env";
 type UserRole = "attendee" | "organizer";
 
 interface JwtPayload {
@@ -53,7 +53,7 @@ export const authenticateToken = (
       });
     }
 
-    const secret = process.env.JWT_SECRET;
+const secret = env.JWT_SECRET;
 
     if (!secret) {
       throw new Error("JWT_SECRET is not configured");

@@ -6,6 +6,22 @@ const signup = async (req: Request, res: Response) => {
     const { name, email, password, role } = req.body;
 
     if (
+  !req.body ||
+  typeof req.body !== "object" ||
+  Array.isArray(req.body)
+) {
+  return res.status(400).json({
+    success: false,
+    message: "Validation Error",
+    errors: [
+      {
+        field: "body",
+        message: "Request body must be an object",
+      },
+    ],
+  });
+}
+    if (
       typeof name !== "string" ||
       !name.trim() ||
       typeof email !== "string" ||

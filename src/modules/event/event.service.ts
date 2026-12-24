@@ -233,7 +233,7 @@ const deleteEvent = async (
 
     const event = eventResult.rows[0];
 
-    if (event.organizer_id !== organizerId) {
+    if (Number(event.organizer_id) !== organizerId) {
       throw new AppError(
         "You are not allowed to delete this event",
         403
