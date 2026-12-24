@@ -28,13 +28,13 @@ EventHive is a backend API for managing community events and ticket bookings. It
 
 ## Live Deployment
 
-**Live API URL:** https://eventhive-rust.vercel.app
+**Live API URL:** `https://eventhive-rust.vercel.app`
 
 **Base API URL:** `http://localhost:5500`
 
 ## Interview Video
 
-[Add your interview video link here]
+`https://drive.google.com/file/d/1AyTnakg2OIrowRJtVjAiLDn8PGS83N61/view?usp=drivesdk`
 
 ## Installation and Setup
 
