@@ -12,7 +12,7 @@ const router = Router();
 router.get("/", eventController.getAllEvents);
 router.get("/:id", eventController.getSingleEvent);
 
-// Organizer-only routes
+
 router.post(
   "/",
   authenticateToken,

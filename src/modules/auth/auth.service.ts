@@ -2,6 +2,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import pool from "../../config/db";
+import { AppError } from "../../middleware/error.middleware";
 
 type UserRole = "attendee" | "organizer";
 
@@ -48,9 +49,7 @@ const signupUser = async (userData: SignupData) => {
   } catch (error: any) {
    
     if (error.code === "23505") {
-      throw Object.assign(new Error("Email already exists"), {
-        statusCode: 409,
-      });
+     throw new AppError("Email already exists", 409);
     }
 
     throw error;
@@ -67,10 +66,7 @@ const loginUser = async (email: string, password: string) => {
   const user = result.rows[0];
 
   if (!user) {
-    throw Object.assign(
-      new Error("Invalid email or password"),
-      { statusCode: 401 }
-    );
+    throw new AppError("Invalid email or password", 401);
   }
 
   

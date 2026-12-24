@@ -55,7 +55,7 @@ const createEvent = async (
   return result.rows[0];
 };
 
-// Get all events
+
 const getAllEvents = async (search?: string) => {
   let query = `
     SELECT *
@@ -79,7 +79,7 @@ const getAllEvents = async (search?: string) => {
   return result.rows;
 };
 
-// Get single event with organizer information
+
 const getSingleEvent = async (eventId: number) => {
   const result = await pool.query(
     `SELECT
@@ -102,7 +102,7 @@ const getSingleEvent = async (eventId: number) => {
   return result.rows[0];
 };
 
-// Update event
+
 const updateEvent = async (
   eventId: number,
   organizerId: number,
@@ -113,7 +113,7 @@ const updateEvent = async (
   try {
     await client.query("BEGIN");
 
-    // Lock the event row while updating its capacity
+   
     const eventResult = await client.query(
       `SELECT * FROM events
        WHERE id = $1
@@ -160,7 +160,7 @@ const updateEvent = async (
       throw new AppError("At least one field is required to update", 400);
     }
 
-    // Recalculate available seats only if total_seats changes
+
     if (eventData.total_seats !== undefined) {
       const soldResult = await client.query(
         `SELECT COALESCE(SUM(tickets_booked), 0) AS sold
@@ -210,7 +210,7 @@ const updateEvent = async (
   }
 };
 
-// Delete event
+
 const deleteEvent = async (
   eventId: number,
   organizerId: number
