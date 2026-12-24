@@ -8,7 +8,7 @@ import {
 
 const router = Router();
 
-// Public routes
+
 router.get("/", eventController.getAllEvents);
 router.get("/:id", eventController.getSingleEvent);
 

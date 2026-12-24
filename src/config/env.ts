@@ -1,24 +1,4 @@
-// import dotenv from "dotenv";
 
-// dotenv.config();
-
-// const env = {
-//   PORT: Number(process.env.PORT) || 5500,
-//   DATABASE_URL: process.env.DATABASE_URL,
-//   JWT_SECRET: process.env.JWT_SECRET,
-//   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
-// };
-
-
-// if (!env.DATABASE_URL) {
-//   throw new Error("DATABASE_URL is missing from .env file");
-// }
-
-// if (!env.JWT_SECRET) {
-//   throw new Error("JWT_SECRET is missing from .env file");
-// }
-
-// export default env;
 import dotenv from "dotenv";
 
 dotenv.config();
